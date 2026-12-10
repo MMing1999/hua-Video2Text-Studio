@@ -192,6 +192,7 @@
       margin: 0;
       padding: 28px 28px 28px;
       min-height: 100%;
+      height: 100%;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
@@ -200,6 +201,7 @@
 
     .page { display: none; }
     .page.active { display: block; }
+    #page-home.active,
     #page-file.active {
       display: flex;
       flex-direction: column;
@@ -227,17 +229,20 @@
       min-height: 320px;
       margin-bottom: 0;
     }
-    #transcriptPanel .panel-head {
+    #transcriptPanel .panel-head,
+    .home-preview .panel-head {
       display: flex;
       align-items: center;
       gap: 12px;
       margin-bottom: 8px;
     }
-    #transcriptPanel .panel-head h3 {
+    #transcriptPanel .panel-head h3,
+    .home-preview .panel-head h3 {
       margin: 0;
       flex: 0 0 auto;
     }
-    #transcriptPanel .path-row {
+    #transcriptPanel .path-row,
+    .home-preview .path-row {
       margin: 0 0 0 auto;
       justify-content: flex-end;
       text-align: right;
@@ -685,17 +690,21 @@
       line-height: 1.7;
       letter-spacing: 0;
     }
-    .home-preview .panel-head {
+    .home-preview {
+      flex: 1 1 auto;
       display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 8px;
+      flex-direction: column;
+      min-height: 0;
+      margin-bottom: 0;
     }
-    .home-preview .panel-head h3 { margin: 0; }
-    .home-preview .path-row { margin: 0 0 0 auto; }
+    .home-preview .toolbar {
+      flex: 0 0 auto;
+    }
     .home-preview-body {
-      margin: 8px 0 0;
-      max-height: 280px;
+      margin: 0;
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: none;
       overflow: auto;
       padding: 12px 14px;
       border-radius: var(--radius-sm);
@@ -707,6 +716,11 @@
       word-break: break-word;
       color: var(--fg-muted);
       font-family: var(--font);
+      cursor: pointer;
+    }
+    .home-preview-body:hover {
+      border-color: var(--border-strong);
+      background: rgba(255,255,255,0.045);
     }
     .toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; align-items: center; }
     .path-row {
@@ -868,24 +882,27 @@
     }
 
     .queue-compose {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      display: flex;
       gap: 10px;
       align-items: stretch;
     }
     .queue-compose textarea {
-      min-height: 96px;
-      height: 100%;
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      height: auto;
       resize: vertical;
       line-height: 1.55;
       font-family: var(--mono);
       font-size: 12px;
+      box-sizing: border-box;
     }
     .queue-compose-actions {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      justify-content: flex-start;
+      flex: 0 0 auto;
+      align-self: stretch;
     }
     .queue-compose-actions .btn {
       white-space: nowrap;
@@ -1210,11 +1227,33 @@
             <div class="panel-head">
               <h3>识别结果</h3>
               <div class="path-row">
-                <button class="btn btn-ghost" id="openFileFromHomeBtn" type="button">打开文稿</button>
+                <div class="path-line" id="homePreviewMeta">尚未加载</div>
+                <span class="save-hint" id="homeSaveHint"></span>
               </div>
             </div>
-            <div class="path-line" id="homePreviewMeta">—</div>
-            <pre class="home-preview-body" id="homePreviewBody"></pre>
+            <div class="toolbar tx-toolbar" id="homeTranscriptToolbar">
+              <button class="btn btn-soft" type="button" data-tx-action="proofread" disabled>AI 纠错</button>
+              <button class="btn btn-soft" type="button" data-tx-action="format" disabled>AI 排版</button>
+              <div class="menu">
+                <button class="btn btn-ghost" type="button" data-tx-action="saveas-menu" disabled>另存为</button>
+                <div class="menu-pop" role="menu">
+                  <button type="button" data-saveas="txt" disabled>TXT</button>
+                  <button type="button" data-saveas="markdown" disabled>Markdown</button>
+                </div>
+              </div>
+              <div class="menu">
+                <button class="btn btn-ghost" type="button" data-tx-action="export-menu" disabled>导出</button>
+                <div class="menu-pop" role="menu">
+                  <button type="button" data-export="word" disabled>Word</button>
+                  <button type="button" data-export="pdf" disabled>PDF</button>
+                </div>
+              </div>
+              <button class="btn btn-ghost" type="button" data-tx-action="history" disabled>历史记录</button>
+              <button class="btn btn-ghost" type="button" data-tx-action="print" disabled>打印</button>
+              <button class="btn btn-ghost" type="button" data-tx-action="props" disabled>属性</button>
+              <button class="btn btn-ghost" type="button" data-tx-action="open-local" disabled title="在访达中显示">打开</button>
+            </div>
+            <pre class="home-preview-body" id="homePreviewBody" title="点击打开文稿页"></pre>
           </div>
         </section>
 
@@ -1234,26 +1273,27 @@
                 <span class="save-hint" id="saveHint"></span>
               </div>
             </div>
-            <div class="toolbar" id="transcriptToolbar">
-              <button class="btn btn-soft" id="proofreadBtn" type="button" disabled>AI 纠错</button>
-              <button class="btn btn-soft" id="formatBtn" type="button" disabled>AI 排版</button>
+            <div class="toolbar tx-toolbar" id="transcriptToolbar">
+              <button class="btn btn-soft" id="proofreadBtn" type="button" data-tx-action="proofread" disabled>AI 纠错</button>
+              <button class="btn btn-soft" id="formatBtn" type="button" data-tx-action="format" disabled>AI 排版</button>
               <div class="menu" id="saveAsMenu">
-                <button class="btn btn-ghost" id="saveAsBtn" type="button" disabled>另存为</button>
+                <button class="btn btn-ghost" id="saveAsBtn" type="button" data-tx-action="saveas-menu" disabled>另存为</button>
                 <div class="menu-pop" role="menu">
                   <button type="button" data-saveas="txt" disabled>TXT</button>
                   <button type="button" data-saveas="markdown" disabled>Markdown</button>
                 </div>
               </div>
               <div class="menu" id="exportMenu">
-                <button class="btn btn-ghost" id="exportBtn" type="button" disabled>导出</button>
+                <button class="btn btn-ghost" id="exportBtn" type="button" data-tx-action="export-menu" disabled>导出</button>
                 <div class="menu-pop" role="menu">
                   <button type="button" data-export="word" disabled>Word</button>
                   <button type="button" data-export="pdf" disabled>PDF</button>
                 </div>
               </div>
-              <button class="btn btn-ghost" id="historyBtn" type="button" disabled>历史记录</button>
-              <button class="btn btn-ghost" id="printBtn" type="button" disabled>打印</button>
-              <button class="btn btn-ghost" id="propsBtn" type="button" disabled>属性</button>
+              <button class="btn btn-ghost" id="historyBtn" type="button" data-tx-action="history" disabled>历史记录</button>
+              <button class="btn btn-ghost" id="printBtn" type="button" data-tx-action="print" disabled>打印</button>
+              <button class="btn btn-ghost" id="propsBtn" type="button" data-tx-action="props" disabled>属性</button>
+              <button class="btn btn-ghost" id="openLocalBtn" type="button" data-tx-action="open-local" disabled title="在访达中显示">打开</button>
             </div>
             <div class="print-only" id="printTitle"></div>
             <textarea id="transcriptEditor" placeholder="转写结果会出现在这里"></textarea>
@@ -1269,7 +1309,7 @@
           <div class="panel">
             <h3>收集到队列</h3>
             <div class="queue-compose">
-              <textarea id="queueInput" placeholder="每行一个链接（B站 / YouTube / A站 / X / 抖音…）或 BV / 本地路径&#10;也可一次粘贴多行后点「加入队列」"></textarea>
+              <textarea id="queueInput" rows="2" placeholder="每行一个链接（B站 / YouTube / A站 / X / 抖音…）或 BV / 本地路径&#10;也可一次粘贴多行后点「加入队列」"></textarea>
               <div class="queue-compose-actions">
                 <button class="btn btn-primary" id="queueAddBtn" type="button">加入队列</button>
                 <button class="btn btn-ghost" id="queueClearInputBtn" type="button">清空输入</button>
@@ -1664,6 +1704,7 @@
       historyBtn: document.getElementById("historyBtn"),
       printBtn: document.getElementById("printBtn"),
       propsBtn: document.getElementById("propsBtn"),
+      openLocalBtn: document.getElementById("openLocalBtn"),
       historyDrawer: document.getElementById("historyDrawer"),
       historyCloseBtn: document.getElementById("historyCloseBtn"),
       versionList: document.getElementById("versionList"),
@@ -1679,7 +1720,7 @@
       homeTranscriptPreview: document.getElementById("homeTranscriptPreview"),
       homePreviewMeta: document.getElementById("homePreviewMeta"),
       homePreviewBody: document.getElementById("homePreviewBody"),
-      openFileFromHomeBtn: document.getElementById("openFileFromHomeBtn"),
+      homeSaveHint: document.getElementById("homeSaveHint"),
       historyList: document.getElementById("historyList"),
       historyQuery: document.getElementById("historyQuery"),
       folderGrid: document.getElementById("folderGrid"),
@@ -1798,17 +1839,44 @@
     }
 
     function setEditorEnabled(on) {
-      ["proofreadBtn", "formatBtn", "saveAsBtn", "exportBtn", "historyBtn", "printBtn", "propsBtn"]
-        .forEach((key) => { els[key].disabled = !on; });
-      document.querySelectorAll("[data-saveas], [data-export]").forEach((btn) => {
+      document.querySelectorAll(".tx-toolbar button").forEach((btn) => {
         btn.disabled = !on;
       });
     }
 
     function setSaveHint(text, mode) {
-      els.saveHint.textContent = text || "";
-      els.saveHint.classList.remove("saving", "saved");
-      if (mode) els.saveHint.classList.add(mode);
+      [els.saveHint, els.homeSaveHint].forEach((node) => {
+        if (!node) return;
+        node.textContent = text || "";
+        node.classList.remove("saving", "saved");
+        if (mode) node.classList.add(mode);
+      });
+    }
+
+    async function ensureTxLoaded() {
+      const homeId = Number(els.homeTranscriptPreview.dataset.videoId || 0);
+      const id = state.videoId || homeId;
+      if (!id) return false;
+      if (!state.videoId || !els.transcriptEditor.value.trim()) {
+        await loadVideo(id, { page: null });
+      }
+      return !!state.videoId;
+    }
+
+    async function handleTxAction(action) {
+      if (!(await ensureTxLoaded())) {
+        toast("尚未加载文稿");
+        return;
+      }
+      if (action === "proofread") await runAI("proofread");
+      else if (action === "format") await runAI("format");
+      else if (action === "history") await openHistoryDrawer();
+      else if (action === "print") printTranscript();
+      else if (action === "props") await openPropsModal();
+      else if (action === "open-local") {
+        if (!state.filePath) { toast("没有本地路径"); return; }
+        revealPath(state.filePath);
+      }
     }
 
     function loadTranscribePrefs() {
@@ -2031,17 +2099,14 @@
           api(`/api/videos/${videoId}/transcript`),
           api(`/api/videos/${videoId}`).catch(() => null),
         ]);
-        const title = (video && (video.title || video.display_name)) || "识别结果";
         const text = (transcript.text || "").trim();
-        const snippet = text.length > 1200 ? `${text.slice(0, 1200)}…` : text;
-        els.homePreviewMeta.textContent = [
-          title,
-          transcript.file_path || "",
-          video && video.source_kind,
-        ].filter(Boolean).join(" · ");
-        els.homePreviewBody.textContent = snippet || "（空文稿）";
+        els.homePreviewMeta.textContent = transcript.file_path || `version #${transcript.version_id || "—"}`;
+        els.homePreviewBody.textContent = text || "（空文稿）";
         els.homeTranscriptPreview.classList.remove("hidden");
         els.homeTranscriptPreview.dataset.videoId = String(videoId);
+        const head = els.homeTranscriptPreview.querySelector("h3");
+        if (head) head.textContent = "识别结果";
+        setEditorEnabled(true);
       } catch {
         els.homeTranscriptPreview.classList.add("hidden");
       }
@@ -2095,7 +2160,9 @@
         state.dirty = false;
         const transcript = await api(`/api/videos/${state.videoId}/transcript`);
         state.filePath = transcript.file_path || state.filePath;
-        els.filePathLine.textContent = state.filePath || `version #${transcript.version_id}`;
+        const pathLabel = state.filePath || `version #${transcript.version_id}`;
+        els.filePathLine.textContent = pathLabel;
+        if (els.homePreviewMeta) els.homePreviewMeta.textContent = pathLabel;
         setSaveHint(`已自动保存 #${data.version_id}`, "saved");
         if (!silent) toast(`已保存 #${data.version_id}`);
         return data;
@@ -2117,8 +2184,7 @@
         return false;
       }
       clearError();
-      const btn = mode === "proofread" ? els.proofreadBtn : els.formatBtn;
-      btn.disabled = true;
+      setEditorEnabled(false);
       if (!quiet) toast(mode === "proofread" ? "纠错中…" : "排版中…");
       try {
         const data = await api("/api/ai/transform", {
@@ -2129,6 +2195,7 @@
         els.transcriptEditor.value = data.text;
         state.suppressAutosave = false;
         await saveTranscript({ kind: mode === "proofread" ? "proofread" : "format", silent: quiet });
+        if (state.videoId) await showHomeTranscriptPreview(state.videoId);
         if (!quiet) toast("完成");
         return true;
       } catch (err) {
@@ -2137,7 +2204,7 @@
         if (!quiet) toast("AI 失败");
         return false;
       } finally {
-        btn.disabled = !state.videoId;
+        setEditorEnabled(!!state.videoId);
       }
     }
 
@@ -2602,15 +2669,31 @@
     els.autoAiAfter.addEventListener("change", saveTranscribePrefs);
     els.transcriptEditor.addEventListener("input", markDirty);
     els.transcriptEditor.addEventListener("blur", () => { flushAutosave().catch(() => {}); });
-    els.proofreadBtn.addEventListener("click", () => runAI("proofread"));
-    els.formatBtn.addEventListener("click", () => runAI("format"));
-    document.querySelectorAll("[data-saveas]").forEach((btn) => {
-      btn.addEventListener("click", () => saveAsFormat(btn.dataset.saveas));
-    });
-    document.querySelectorAll("[data-export]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (btn.dataset.export === "word") exportWord();
-        else printTranscript();
+    document.querySelectorAll(".tx-toolbar").forEach((bar) => {
+      bar.addEventListener("click", (event) => {
+        const saveAs = event.target.closest("[data-saveas]");
+        if (saveAs && !saveAs.disabled) {
+          ensureTxLoaded()
+            .then((ok) => { if (!ok) { toast("尚未加载文稿"); return; } saveAsFormat(saveAs.dataset.saveas); })
+            .catch((e) => toast(e.message));
+          return;
+        }
+        const exp = event.target.closest("[data-export]");
+        if (exp && !exp.disabled) {
+          ensureTxLoaded()
+            .then((ok) => {
+              if (!ok) { toast("尚未加载文稿"); return; }
+              if (exp.dataset.export === "word") exportWord();
+              else printTranscript();
+            })
+            .catch((e) => toast(e.message));
+          return;
+        }
+        const actionBtn = event.target.closest("[data-tx-action]");
+        if (!actionBtn || actionBtn.disabled) return;
+        const action = actionBtn.dataset.txAction;
+        if (action === "saveas-menu" || action === "export-menu") return;
+        handleTxAction(action).catch((e) => toast(e.message));
       });
     });
     els.fileBackBtn.addEventListener("click", () => {
@@ -2618,18 +2701,15 @@
       switchPage("library");
       refreshHistory(els.historyQuery.value.trim()).catch(() => {});
     });
-    els.openFileFromHomeBtn.addEventListener("click", () => {
+    els.homePreviewBody.addEventListener("click", () => {
       const id = Number(els.homeTranscriptPreview.dataset.videoId || state.videoId);
       if (!id) return;
       loadVideo(id).catch((e) => toast(e.message));
     });
-    els.historyBtn.addEventListener("click", () => openHistoryDrawer().catch((e) => toast(e.message)));
     els.historyCloseBtn.addEventListener("click", closeHistoryDrawer);
     els.historyDrawer.addEventListener("click", (e) => {
       if (e.target === els.historyDrawer) closeHistoryDrawer();
     });
-    els.printBtn.addEventListener("click", printTranscript);
-    els.propsBtn.addEventListener("click", () => openPropsModal().catch((e) => toast(e.message)));
     els.propsCloseBtn.addEventListener("click", closePropsModal);
     els.propsModal.addEventListener("click", (e) => {
       if (e.target === els.propsModal) closePropsModal();

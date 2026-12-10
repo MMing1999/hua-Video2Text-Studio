@@ -181,3 +181,6 @@ outputs/
 # Executable files
 *.exe
 .b2t/
+
+# Local reference clone (nested repo)
+videoscope/
