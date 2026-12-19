@@ -96,6 +96,8 @@
       grid-template-columns: var(--nav-w) minmax(0, 1fr);
       height: 100vh;
     }
+    html.embed .nav { display: none; }
+    html.embed .app { grid-template-columns: minmax(0, 1fr); }
 
     /* Left rail — compact glass on dark */
     .nav {
@@ -1090,6 +1092,206 @@
       }
       .step-label { font-size: 10px; }
     }
+
+    html.embed {
+      --bg-100: #101820;
+      --bg-200: #0a1014;
+      --gray-100: #15202a;
+      --gray-200: #1a2a36;
+      --gray-300: #2a3d4a;
+      --gray-400: #3d5260;
+      --gray-500: #5d7382;
+      --gray-600: #8ea3b3;
+      --gray-700: #b7c9d6;
+      --gray-800: #d5e3ec;
+      --gray-900: #e8eef3;
+      --gray-1000: #f4f7fa;
+      --blue-700: #5eb0e5;
+      --blue-800: #8ec8ee;
+      --green-700: #5eb0e5;
+      --red-700: #f0b4b4;
+      --fg: #f4f7fa;
+      --fg-muted: #b7c9d6;
+      --fg-subtle: #8ea3b3;
+      --bg: #0a1014;
+      --surface: #101820;
+      --border: #2a3d4a;
+      --border-strong: #3d5260;
+      --accent: #5eb0e5;
+      --accent-emphasis: #8ec8ee;
+      --success: #5eb0e5;
+      --danger: #f0b4b4;
+      --shadow-sm: none;
+      --shadow-md: none;
+      --radius: 6px;
+      --radius-sm: 4px;
+      --font: ui-sans-serif, system-ui, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    html.embed body {
+      background: var(--bg);
+      color: var(--fg);
+      letter-spacing: 0;
+      font-family: var(--font);
+    }
+    html.embed body::before,
+    html.embed body::after { display: none; }
+    html.embed .stage-inner {
+      padding: 24px 28px 32px;
+      animation: none;
+    }
+    html.embed .page-head h1 {
+      font-size: 28px;
+      font-weight: 560;
+      letter-spacing: 0;
+    }
+    html.embed .page-head p,
+    html.embed .docs-body,
+    html.embed .home-preview-body {
+      color: var(--fg-muted);
+    }
+    html.embed .panel,
+    html.embed .intro,
+    html.embed .collapse,
+    html.embed .modal,
+    html.embed .drawer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+    html.embed .panel h3,
+    html.embed .docs-toc-title {
+      color: var(--fg-subtle);
+      letter-spacing: 0.06em;
+    }
+    html.embed input[type="text"],
+    html.embed input[type="search"],
+    html.embed input[type="password"],
+    html.embed textarea,
+    html.embed select {
+      background: #0a1014;
+      border-color: var(--border-strong);
+      border-radius: 4px;
+      color: var(--fg);
+    }
+    html.embed input:focus,
+    html.embed textarea:focus,
+    html.embed select:focus {
+      border-color: var(--accent);
+      box-shadow: none;
+    }
+    html.embed .btn {
+      border-radius: 6px;
+      border-color: var(--border-strong);
+      background: transparent;
+      color: var(--fg-muted);
+      transform: none;
+    }
+    html.embed .btn:hover {
+      background: #1a2a36;
+      color: var(--fg);
+      border-color: var(--accent);
+      transform: none;
+    }
+    html.embed .btn-primary,
+    html.embed .btn-sea {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #07141c;
+    }
+    html.embed .settings-grid .btn-primary {
+      width: auto;
+      justify-self: start;
+    }
+    html.embed .btn-primary:hover,
+    html.embed .btn-sea:hover {
+      background: var(--accent-emphasis);
+      border-color: var(--accent-emphasis);
+      color: #07141c;
+    }
+    html.embed .btn-upload {
+      background: transparent;
+      border-style: dashed;
+    }
+    html.embed .preview,
+    html.embed .preview-media {
+      background: #0a1014;
+      box-shadow: none;
+      border: 1px solid var(--border);
+    }
+    html.embed .preview-placeholder { color: var(--fg-subtle); }
+    html.embed .history-list li,
+    html.embed .folder-card,
+    html.embed .queue-list li,
+    html.embed .run-list li,
+    html.embed .home-preview-body {
+      background: var(--surface);
+      border-color: var(--border);
+      border-radius: 4px;
+    }
+    html.embed .history-list li:hover,
+    html.embed .history-list li.active,
+    html.embed .folder-card:hover,
+    html.embed .queue-list li:hover,
+    html.embed .run-list li:hover,
+    html.embed .home-preview-body:hover {
+      background: #1a2a36;
+      border-color: var(--border-strong);
+    }
+    html.embed .docs-toc {
+      border-right-color: var(--border);
+    }
+    html.embed .docs-toc a:hover {
+      background: #1a2a36;
+    }
+    html.embed .docs-toc a.active {
+      color: var(--accent);
+      border-right-color: var(--accent);
+      background: #1a3344;
+    }
+    html.embed .docs-table th,
+    html.embed .docs-table td,
+    html.embed .props-table th,
+    html.embed .props-table td,
+    html.embed .version-list li {
+      border-color: var(--border);
+    }
+    html.embed a { color: var(--accent); }
+    html.embed .step.active { color: var(--accent); }
+    html.embed .step.active .step-dot {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--surface);
+    }
+    html.embed .progress-main .progress-bar { background: #2a3d4a; }
+    html.embed .progress-main .progress-bar > span {
+      background: var(--accent);
+    }
+    html.embed .status-pill.running {
+      color: #5eb0e5;
+      background: rgba(94, 176, 229, 0.12);
+    }
+    html.embed .status-pill.completed {
+      color: var(--success);
+      background: #1a3344;
+    }
+    html.embed .menu-pop {
+      background: #15202a;
+      border-color: var(--border-strong);
+      box-shadow: none;
+    }
+    html.embed .menu-pop button:hover { background: #1a2a36; }
+    html.embed .toast {
+      background: #15202a;
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: none;
+    }
+    html.embed .collapse summary::after { color: var(--fg-subtle); }
+    html.embed .toggle input,
+    html.embed .queue-list input[type="checkbox"] {
+      accent-color: var(--accent);
+    }
   </style>
 </head>
 <body
@@ -1565,7 +1767,7 @@
         <section class="page" id="page-settings">
           <div class="page-head">
             <h1>设置</h1>
-            <p>AI 接口与本地目录。项目说明见左侧「说明」。</p>
+            <p id="settingsIntro">AI 接口与本地目录。项目说明见左侧「说明」。</p>
           </div>
           <div class="panel" style="padding:0;border:0;box-shadow:none;background:transparent;">
             <details class="collapse" open>
@@ -1766,7 +1968,10 @@
       toast._t = setTimeout(() => els.toast.classList.remove("show"), 2200);
     }
 
+    const STUDIO_PAGES = new Set(["home", "tasks", "library", "about", "settings", "file"]);
+
     function switchPage(pageId) {
+      if (!STUDIO_PAGES.has(pageId)) pageId = "home";
       document.querySelectorAll(".page").forEach((page) => {
         page.classList.toggle("active", page.id === `page-${pageId}`);
       });
@@ -2837,6 +3042,24 @@
     refreshWorkspace().catch(() => {});
     loadAISettings().catch(() => {});
     loadDownloadSettings().catch(() => {});
+
+    const embedParams = new URLSearchParams(location.search);
+    if (embedParams.get("embed") === "1") {
+      document.documentElement.classList.add("embed");
+      const settingsIntro = document.getElementById("settingsIntro");
+      if (settingsIntro) {
+        settingsIntro.innerHTML = 'AI 接口与本地目录。项目说明见 <a href="#" id="settingsAboutLink">说明</a>。';
+        document.getElementById("settingsAboutLink")?.addEventListener("click", (event) => {
+          event.preventDefault();
+          switchPage("about");
+        });
+      }
+      switchPage(embedParams.get("page") || "home");
+      window.addEventListener("message", (event) => {
+        if (event.origin !== "http://127.0.0.1:5210") return;
+        if (event.data?.type === "v2t-page") switchPage(String(event.data.page || "home"));
+      });
+    }
   </script>
 </body>
 </html>
